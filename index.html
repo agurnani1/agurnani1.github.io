@@ -1,448 +1,443 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Anjali Gurnani | QA Engineer | Test Automation</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anjali Gurnani · QA Manager / SDET & Cybersecurity</title>
+  <style>
+    :root {
+      --bg: #0b0e11;
+      --surface: #12171d;
+      --surface-hover: #171e26;
+      --border: #232d38;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3fb950;
+      --accent-soft: rgba(63, 185, 80, 0.12);
+      --blue: #58a6ff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
 
-        body {
-            background-color: #ffffff;
-            color: #000000;
-        }
+    .container { max-width: 980px; margin: 0 auto; }
 
-        /* --- HERO SPLIT SCREEN --- */
-        .hero {
-            display: flex;
-            height: 100vh;
-            width: 100%;
-            position: relative;
-        }
+    /* Nav */
+    header {
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--muted); font-weight: 400; font-size: 0.9rem; margin-left: 8px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
 
-        .hero-left {
-            width: 50%;
-            background-color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; }
+      header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      nav a { margin-left: 0; margin-right: 16px; }
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      display: block;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+    .hero p strong { color: var(--text); font-weight: 600; }
 
-        .hero-right {
-            width: 50%;
-            background-color: #000000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--muted); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e11;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--accent); }
 
-        .logo-center {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 2.5rem;
-            font-weight: 300;
-            letter-spacing: 4px;
-            z-index: 10;
-            mix-blend-mode: difference;
-            color: #ffffff; /* Combined with mix-blend-mode, this auto-splits the black/white text */
-            pointer-events: none;
-        }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
 
-        .nav-toggle {
-            position: absolute;
-            left: 10%;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #000000;
-            text-decoration: none;
-        }
+    /* Terminal Card */
+    .terminal {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .term-header {
+      background: var(--surface);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+    }
+    .badge-pass {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .term-body { padding: 16px; color: var(--muted); }
+    .term-body .group { color: var(--text); margin-top: 10px; font-weight: 600; }
+    .term-body .group:first-child { margin-top: 0; }
+    .term-body .check { padding-left: 14px; margin-top: 3px; }
+    .term-body .check::before { content: "✓ "; color: var(--accent); }
+    .term-footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
 
-        .scroll-down {
-            position: absolute;
-            bottom: 5%;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 1.5rem;
-            color: #ffffff;
-            mix-blend-mode: difference;
-            text-decoration: none;
-            animation: bounce 2s infinite;
-        }
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 36px 0 60px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--text); font-family: var(--mono); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
-            40% { transform: translate(-50%, -10px); }
-            60% { transform: translate(-50%, -5px); }
-        }
+    /* Sections */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.9rem; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .section-desc { color: var(--muted); margin-bottom: 32px; max-width: 680px; }
 
-        /* --- CONTENT SECTIONS --- */
-        .section {
-            padding: 5rem 10%;
-            min-height: 60vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+    /* Project Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 750px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 1.3rem; margin: 8px 0; }
+    .card .meta { font-family: var(--mono); font-size: 0.78rem; color: var(--blue); }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+    .card .stack { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-bottom: 18px; }
 
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 2rem;
-            text-transform: uppercase;
-            border-bottom: 2px solid #000000;
-            padding-bottom: 0.5rem;
-            display: inline-block;
-            width: fit-content;
-        }
+    /* Pipeline */
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 850px) { .pipeline { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 500px) { .pipeline { grid-template-columns: 1fr; } }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .stage-num { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 8px; display: block; }
+    .stage h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .stage p { font-size: 0.88rem; color: var(--muted); }
 
-        /* About Section Styles */
-        .about-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            max-width: 800px;
-            color: #333333;
-        }
+    /* Articles */
+    .article-list { display: flex; flex-direction: column; gap: 12px; }
+    .article-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .article-item:hover { border-color: var(--accent); }
+    .article-item .num { font-family: var(--mono); color: var(--muted); margin-right: 12px; }
+    .article-item .date { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
 
-        .about-text p {
-            margin-bottom: 1.5rem;
-        }
-
-        /* Projects Section Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 1rem;
-        }
-
-        .project-card {
-            border: 1px solid #e0e0e0;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            background: #ffffff;
-        }
-
-        .project-card:hover {
-            border-color: #000000;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .project-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .project-card p {
-            color: #666666;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.5;
-        }
-
-        .project-link {
-            color: #000000;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Skills Section Badges */
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .skill-badge {
-            border: 1px solid #000000;
-            padding: 0.75rem 1.5rem;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 500;
-        }
-
-        /* Contact Section */
-        .contact-info {
-            font-size: 1.1rem;
-        }
-
-        .contact-info a {
-            color: #000000;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            text-align: center;
-            padding: 3rem 0;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            color: #888888;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        /* Responsive design for smaller screens */
-        @media (max-width: 768px) {
-            .hero {
-                flex-direction: column;
-            }
-            .hero-left, .hero-right {
-                width: 100%;
-                height: 50vh;
-            }
-            .logo-center {
-                transform: translate(-50%, -50%);
-            }
-            .nav-toggle {
-                top: 5%;
-                left: 5%;
-            }
-        }
-    </style>
+    /* Footer */
+    footer { padding: 64px 0 48px; text-align: left; }
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand">Anjali Gurnani <span>· QA Leadership / SDET · Cybersecurity</span></a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#how-i-work">How I Work</a>
+        <a href="#articles">Articles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-    <div class="hero">
-        <div class="hero-left">
-            <a href="#about" class="nav-toggle">＝</a>
+    <main>
+      <!-- Hero -->
+      <div class="hero">
+        <div>
+          <span class="kicker">Stamford, CT · Open to Relocation</span>
+          <h1>Quality built in. Security proven before release.</h1>
+          <p>
+            <strong>QA Manager, Lead SDET & aspiring Cybersecurity Specialist.</strong> I design automated test frameworks (UI, API, database, CI/CD) and AI-assisted workflows across finance, healthcare, medical imaging, and government systems—now expanding into security engineering and cloud governance.
+          </p>
+          <div class="btn-row">
+            <a href="#projects" class="btn btn-primary">See my projects</a>
+            <a href="https://github.com/agurnani1" target="_blank" class="btn">View GitHub</a>
+          </div>
+          <div class="pills">
+            <span class="pill">Playwright</span>
+            <span class="pill">Python</span>
+            <span class="pill">Java 21</span>
+            <span class="pill">Selenium</span>
+            <span class="pill">Pytest</span>
+            <span class="pill">Postman</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Azure</span>
+            <span class="pill">AI / MCP</span>
+            <span class="pill">Security+</span>
+          </div>
         </div>
-        <div class="logo-center">AG</div>
-        <div class="hero-right"></div>
-        <a href="#about" class="scroll-down">↓</a>
-    </div>
 
-    <section id="about" class="section">
-        <h2 class="section-title">About</h2>
-        <div class="about-text">
-            <p>Hi! I’m Master of Business Administration, Finance [Overall GPA 3.74], University of Northern Virgina at Annandale VA  
-                Bachelors of Engineering, Computer Engineering [Overall GPA 3.76], Northcap University, Gurugram, Haryana, India </p>
-            <p>I have deep experience conducting manual and automated tests across modern engineering pipelines, establishing core automation frameworks from the ground up, and championing strict quality best practices daily.</p>
+        <div class="terminal">
+          <div class="term-header">
+            <span>anjali-experience.spec.ts</span>
+            <span class="badge-pass">PASSED</span>
+          </div>
+          <div class="term-body">
+            <div class="group">AI-Assisted QA & Automation</div>
+            <div class="check">Playwright & Selenium POM frameworks</div>
+            <div class="check">LLM, Copilot Agents & MCP workflows</div>
+            <div class="check">CI/CD gating in GitHub Actions & Jenkins</div>
+
+            <div class="group">Finance, Trading & Healthcare</div>
+            <div class="check">Interactive Brokers · trading & API QA</div>
+            <div class="check">Fujifilm Synapse · PACS/DICOM systems</div>
+            <div class="check">Aon Hewitt & CT Gov · enterprise systems</div>
+
+            <div class="group">Cybersecurity & Cloud</div>
+            <div class="check">NPower Cybersecurity program</div>
+            <div class="check">CompTIA Security+ (SY0-701) in progress</div>
+            <div class="check">Microsoft Azure (AZ-900) in progress</div>
+          </div>
+          <div class="term-footer">4 domains · 100% quality gated · SAFe 6 POPM</div>
         </div>
-    </section>
+      </div>
 
-    <section id="projects" class="section" style="background-color: #fafafa;">
-        <h2 class="section-title">Projects</h2>
-        <div class="projects-container">
-    <div class="projects-grid-circles">
-        
-        <a href="https://github.com/yourusername/project1" class="project-circle-card" target="_blank">
-            <div class="circle-content">
-                <span class="circle-category">Industrial Tech</span>
-                <h4 class="circle-title">SimRob</h4>
-                <p class="circle-desc">Process Simulate & Robotics Framework</p>
-                <span class="circle-link-text">Explore Repo →</span>
-            </div>
-        </a>
-
-        <a href="https://github.com/yourusername/project2" class="project-circle-card" target="_blank">
-            <div class="circle-content">
-                <span class="circle-category">QA / SDET</span>
-                <h4 class="circle-title">Playwright Suite</h4>
-                <p class="circle-desc">E2E Testing Matrix & Sharding Architecture</p>
-                <span class="circle-link-text">Explore Repo →</span>
-            </div>
-        </a>
-
-<a href="https://study-pal.streamlit.app" class="project-circle-card" target="_blank">
-  <div class="circle-content">
-    <span class="circle-category">AI / Python</span>
-    <h4 class="circle-title">Study Pal</h4>
-    <p class="circle-desc">Gemini API powered intelligent interactive study assistant</p>
-    <span class="circle-link-text">Launch App →</span>
-  </div>
-</a>
-
-        <a href="https://github.com/yourusername/project4" class="project-circle-card" target="_blank">
-            <div class="circle-content">
-                <span class="circle-category">Performance</span>
-                <h4 class="circle-title">Load Runner</h4>
-                <p class="circle-desc">Distributed performance script workflows</p>
-                <span class="circle-link-text">Explore Repo →</span>
-            </div>
-        </a>
-
-    </div>
-</div>
-
-<style>
-    .projects-container {
-        padding: 4rem 2rem;
-        max-width: 1100px;
-        margin: 0 auto;
-    }
-
-    /* Creates the multi-column layout of circles */
-    .projects-grid-circles {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 3rem;
-        justify-items: center;
-        align-items: center;
-    }
-
-    /* The fundamental secret to the circle shape: equal width/height aspect-ratio + border-radius */
-    .project-circle-card {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        max-width: 320px;
-        aspect-ratio: 1 / 1; /* Forces height to perfectly match width */
-        border-radius: 50%;
-        background-color: #f5f5f5; /* Muted gray base matching her layout */
-        border: 1px solid #e0e0e0;
-        text-align: center;
-        text-decoration: none;
-        color: #000000;
-        padding: 2rem;
-        box-sizing: border-box;
-        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        position: relative;
-        overflow: hidden;
-    }
-
-    /* Interactive hover transition effects */
-    .project-circle-card:hover {
-        background-color: #000000;
-        color: #ffffff;
-        border-color: #000000;
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    }
-
-    .circle-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .circle-category {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        color: #888888;
-        margin-bottom: 0.5rem;
-        transition: color 0.3s;
-    }
-
-    .project-circle-card:hover .circle-category {
-        color: #aaaaaa;
-    }
-
-    .circle-title {
-        font-size: 1.5rem;
-        font-weight: 400;
-        margin-bottom: 0.75rem;
-        letter-spacing: -0.5px;
-    }
-
-    .circle-desc {
-        font-size: 0.9rem;
-        line-height: 1.4;
-        color: #555555;
-        margin-bottom: 1rem;
-        max-width: 85%;
-        transition: color 0.3s;
-    }
-
-    .project-circle-card:hover .circle-desc {
-        color: #dddddd;
-    }
-
-    .circle-link-text {
-        font-size: 0.8rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        opacity: 0;
-        transform: translateY(10px);
-        transition: all 0.3s ease;
-    }
-
-    /* Reveals the CTA text on hover smoothly */
-    .project-circle-card:hover .circle-link-text {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    /* Ensures perfect layouts on mobile phones */
-    @media (max-width: 480px) {
-        .project-circle-card {
-            max-width: 260px;
-            padding: 1.5rem;
-        }
-        .circle-title {
-            font-size: 1.25rem;
-        }
-        .circle-desc {
-            font-size: 0.8rem;
-        }
-    }
-</style>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>Playwright E2E Framework</h3>
-                <p>A scalable end-to-end automation suite utilizing modern TypeScript practices, parallel sharding, and clean Page Object Models.</p>
-                <a href="#" class="project-link">View Framework →</a>
-            </div>
-            <div class="project-card">
-                <h3>Cypress Regression Suite</h3>
-                <p>Complete web application testing suite focusing on UI accuracy, fast execution cycles, and seamless API network stubbing.</p>
-                <a href="#" class="project-link">View Repo →</a>
-            </div>
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">regulated industries: finance, healthcare, insurance & gov</div>
         </div>
-    </section>
-
-    <section id="skills" class="section">
-        <h2 class="section-title">Skills</h2>
-        <div class="skills-container">
-            <div class="skill-badge">Playwright</div>
-            <div class="skill-badge">Cypress</div>
-            <div class="skill-badge">Selenium</div>
-            <div class="skill-badge">JavaScript / TypeScript</div>
-            <div class="skill-badge">Postman</div>
-            <div class="skill-badge">SQL</div>
-            <div class="skill-badge">Git</div>
-            <div class="skill-badge">CI/CD</div>
+        <div class="stat-card">
+          <div class="stat-num">MBA</div>
+          <div class="stat-label">in Finance + Certified SAFe 6 POPM & Six Sigma</div>
         </div>
-    </section>
-
-    <section id="contact" class="section" style="background-color: #000000; color: #ffffff;">
-        <h2 class="section-title" style="border-color: #ffffff; color: #ffffff;">Contact</h2>
-        <div class="contact-info">
-            <p style="margin-bottom: 1rem;">Let's build reliable software together.</p>
-            <p>Email: <a href="mailto:your.email@example.com" style="color: #ffffff; text-decoration: underline;">your.email@example.com</a></p>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">core automation languages: Python & Java 21</div>
         </div>
-    </section>
+        <div class="stat-card">
+          <div class="stat-num">AI</div>
+          <div class="stat-label">BYOK web apps & agent-assisted test workflows</div>
+        </div>
+      </div>
 
-    <footer>
-        <p>&copy; 2026 | QA Engineer Portfolio</p>
+      <!-- 01 Projects -->
+      <section id="projects">
+        <span class="kicker">01 — Personal Projects</span>
+        <h2>Things I build on my own.</h2>
+        <p class="section-desc">Open-source QA automation frameworks and cost-conscious AI tools built from scratch with human-in-the-loop control.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div>
+              <span class="meta">Python · Streamlit · Gemini API</span>
+              <h3>Study Pal</h3>
+              <p>
+                An AI study assistant web app featuring chat, PDF/note summarization, and automated quiz generation. Built with a bring-your-own-API-key (BYOK) architecture to keep costs predictable and give users full control.
+              </p>
+              <div class="stack">Python · Streamlit · Google Gemini API · BYOK</div>
+            </div>
+            <div class="btn-row" style="margin-bottom:0;">
+              <a href="https://study-pal.streamlit.app" target="_blank" class="btn btn-primary">Live App</a>
+              <a href="https://github.com/agurnani1/study-pal" target="_blank" class="btn">Source on GitHub</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="meta">Playwright · Pytest · CI/CD</span>
+              <h3>QA Automation Frameworks</h3>
+              <p>
+                Scalable Page Object Model (POM) test suites combining UI, API, and data validation with automated reporting and GitHub Actions pipelines for reliable regression coverage.
+              </p>
+              <div class="stack">Playwright · Selenium · Pytest · Maven · GitHub Actions</div>
+            </div>
+            <div class="btn-row" style="margin-bottom:0;">
+              <a href="https://github.com/agurnani1" target="_blank" class="btn">Explore Repositories</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Pipeline -->
+      <section id="how-i-work">
+        <span class="kicker">02 — How I Work · Pipeline</span>
+        <h2>Every release runs through the same pipeline.</h2>
+        <p class="section-desc">A structured quality and security engineering lifecycle—pairing repeatable automation with pragmatic AI acceleration.</p>
+
+        <div class="pipeline">
+          <div class="stage">
+            <span class="stage-num">stage 01 · plan</span>
+            <h3>Map Risk & Coverage</h3>
+            <p>Prioritize critical business flows, compliance rules, and security risks before writing a single test.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-num">stage 02 · build</span>
+            <h3>Automate It</h3>
+            <p>Build maintainable POM frameworks in Python or Java with API, database, and negative-path checks.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-num">stage 03 · gate</span>
+            <h3>Gate It in CI</h3>
+            <p>Run suites automatically in GitHub Actions, Jenkins, or Azure DevOps to catch regressions early.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-num">stage 04 · review</span>
+            <h3>AI + Human Approval</h3>
+            <p>Use AI agents to accelerate test design and triage while keeping human review over every merge.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Articles -->
+      <section id="articles">
+        <span class="kicker">03 — Notes & Writing</span>
+        <h2>Articles.</h2>
+        <div class="article-list">
+          <!-- UPDATE href links as you write posts -->
+          <a href="https://github.com/agurnani1" target="_blank" class="article-item">
+            <span><span class="num">01</span> Building BYOK AI tools with Streamlit and Gemini</span>
+            <span class="date">AI · Python</span>
+          </a>
+          <a href="https://github.com/agurnani1" target="_blank" class="article-item">
+            <span><span class="num">02</span> From QA Manager to Cybersecurity: what transfers immediately</span>
+            <span class="date">Quality · Security+</span>
+          </a>
+          <a href="https://github.com/agurnani1" target="_blank" class="article-item">
+            <span><span class="num">03</span> Designing maintainable Playwright suites with POM</span>
+            <span class="date">Automation · CI/CD</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <span class="kicker">All checks passed</span>
+      <h2>Let’s connect.</h2>
+      <p class="section-desc">Looking for a QA Leader, Senior SDET, or Cybersecurity-focused engineer? Reach out below.</p>
+      <div class="btn-row">
+        <a href="mailto:anjaligurnani21@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="https://www.linkedin.com/in/agurn" target="_blank" class="btn">LinkedIn</a>
+        <a href="https://github.com/agurnani1" target="_blank" class="btn">GitHub</a>
+        <button class="btn" id="copyBtn" onclick="copyEmail()">Copy email</button>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Anjali Gurnani · Stamford, CT</span>
+        <span>Hosted on GitHub Pages</span>
+      </div>
     </footer>
+  </div>
 
+  <script>
+    function copyEmail() {
+      const email = "anjaligurnani21@gmail.com";
+      navigator.clipboard.writeText(email).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy email"), 2000);
+      });
+    }
+  </script>
 </body>
 </html>
