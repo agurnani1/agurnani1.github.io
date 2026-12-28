@@ -15,6 +15,8 @@
       --accent: #3fb950;
       --accent-soft: rgba(63, 185, 80, 0.12);
       --blue: #58a6ff;
+      --warn: #d29922;
+      --crit: #f85149;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
@@ -193,6 +195,50 @@
     .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
     .card .stack { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-bottom: 18px; }
 
+    /* Case Study Tabs & Panels */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #0b0e11;
+      background: var(--blue);
+      border-color: var(--blue);
+      font-weight: 700;
+    }
+    .case-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .case-panel.active { display: block; }
+    .case-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 12px; }
+    .case-table th, .case-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .case-table th { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); text-transform: uppercase; }
+    .sev-crit { color: var(--crit); font-family: var(--mono); font-weight: 700; font-size: 0.78rem; }
+    .sev-high { color: var(--warn); font-family: var(--mono); font-weight: 700; font-size: 0.78rem; }
+    .sev-med { color: var(--blue); font-family: var(--mono); font-weight: 700; font-size: 0.78rem; }
+    .disclaimer {
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     /* Pipeline */
     .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     @media (max-width: 850px) { .pipeline { grid-template-columns: 1fr 1fr; } }
@@ -244,6 +290,7 @@
       <a href="#" class="brand">Anjali Gurnani <span>· QA Leadership / SDET · Cybersecurity</span></a>
       <nav>
         <a href="#projects">Projects</a>
+        <a href="#rbac-case-study">RBAC Lab</a>
         <a href="#how-i-work">How I Work</a>
         <a href="#articles">Articles</a>
         <a href="#contact">Contact</a>
@@ -257,11 +304,12 @@
           <span class="kicker">United States · Open to Relocation</span>
           <h1>Quality built in. Security proven before release.</h1>
           <p>
-            <strong>QA Manager, Lead SDET & aspiring Cybersecurity Specialist.</strong> I design automated test frameworks (UI, API, database, CI/CD) and AI-assisted workflows across finance, healthcare, medical imaging, and government systems—now expanding into security engineering and cloud governance.
+            <strong>QA Manager, Lead SDET &amp; aspiring Cybersecurity Specialist.</strong> I design automated test frameworks (UI, API, database, CI/CD) and AI-assisted workflows across finance, healthcare, medical imaging, and government systems—now expanding into security engineering and cloud governance.
           </p>
           <div class="btn-row">
             <a href="#projects" class="btn btn-primary">See my projects</a>
-            <a href="https://github.com/agurnani1" target="_blank" class="btn">View GitHub</a>
+            <a href="#rbac-case-study" class="btn">RBAC case study</a>
+            <a href="https://github.com/agurnani1" target="_blank" rel="noopener" class="btn">View GitHub</a>
           </div>
           <div class="pills">
             <span class="pill">Playwright</span>
@@ -283,17 +331,17 @@
             <span class="badge-pass">PASSED</span>
           </div>
           <div class="term-body">
-            <div class="group">AI-Assisted QA & Automation</div>
-            <div class="check">Playwright & Selenium POM frameworks</div>
-            <div class="check">LLM, Copilot Agents & MCP workflows</div>
-            <div class="check">CI/CD gating in GitHub Actions & Jenkins</div>
+            <div class="group">AI-Assisted QA &amp; Automation</div>
+            <div class="check">Playwright &amp; Selenium POM frameworks</div>
+            <div class="check">LLM, Copilot Agents &amp; MCP workflows</div>
+            <div class="check">CI/CD gating in GitHub Actions &amp; Jenkins</div>
 
-            <div class="group">Finance, Trading & Healthcare</div>
-            <div class="check">Interactive Brokers · trading & API QA</div>
+            <div class="group">Finance, Trading &amp; Healthcare</div>
+            <div class="check">Interactive Brokers · trading &amp; API QA</div>
             <div class="check">Fujifilm Synapse · PACS/DICOM systems</div>
-            <div class="check">Aon Hewitt & CT Gov · enterprise systems</div>
+            <div class="check">Aon Hewitt &amp; CT Gov · enterprise systems</div>
 
-            <div class="group">Cybersecurity & Cloud</div>
+            <div class="group">Cybersecurity &amp; Cloud</div>
             <div class="check">NPower Cybersecurity program</div>
             <div class="check">CompTIA Security+ (SY0-701)</div>
             <div class="check">Microsoft Azure (AZ-900) in progress</div>
@@ -306,19 +354,19 @@
       <div class="stats">
         <div class="stat-card">
           <div class="stat-num">4+</div>
-          <div class="stat-label">regulated industries: finance, healthcare, insurance & gov</div>
+          <div class="stat-label">regulated industries: finance, healthcare, insurance &amp; gov</div>
         </div>
         <div class="stat-card">
           <div class="stat-num">MBA</div>
-          <div class="stat-label">in Finance + Certified SAFe 6 POPM & Six Sigma</div>
+          <div class="stat-label">in Finance + Certified SAFe 6 POPM &amp; Six Sigma</div>
         </div>
         <div class="stat-card">
           <div class="stat-num">2</div>
-          <div class="stat-label">core automation languages: Python & Java 21</div>
+          <div class="stat-label">core automation languages: Python &amp; Java 21</div>
         </div>
         <div class="stat-card">
           <div class="stat-num">AI</div>
-          <div class="stat-label">BYOK web apps & agent-assisted test workflows</div>
+          <div class="stat-label">BYOK web apps &amp; agent-assisted test workflows</div>
         </div>
       </div>
 
@@ -339,8 +387,8 @@
               <div class="stack">Python · Streamlit · Google Gemini API · BYOK</div>
             </div>
             <div class="btn-row" style="margin-bottom:0;">
-              <a href="https://study-pal.streamlit.app" target="_blank" class="btn btn-primary">Live App</a>
-              <a href="https://github.com/agurnani1/study-pal" target="_blank" class="btn">Source on GitHub</a>
+              <a href="https://study-pal.streamlit.app" target="_blank" rel="noopener" class="btn btn-primary">Live App</a>
+              <a href="https://github.com/agurnani1/study-pal" target="_blank" rel="noopener" class="btn">Source on GitHub</a>
             </div>
           </div>
 
@@ -354,10 +402,129 @@
               <div class="stack">Playwright · Selenium · Pytest · Maven · GitHub Actions</div>
             </div>
             <div class="btn-row" style="margin-bottom:0;">
-              <a href="https://github.com/agurnani1" target="_blank" class="btn">Explore Repositories</a>
+              <a href="https://github.com/agurnani1" target="_blank" rel="noopener" class="btn">Explore Repositories</a>
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- 01b RBAC Case Study Lab -->
+      <section id="rbac-case-study">
+        <span class="kicker">Case Study — Access Governance &amp; Verification</span>
+        <h2>RBAC &amp; Entitlement Audit Lab</h2>
+        <p class="section-desc">
+          Synthetic portfolio walkthrough showing how I structure least-privilege reviews, Segregation of Duties (SoD) checks, and automated authorization regression tests before release.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="RBAC Case Study Sections">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="findings">01 · Findings</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="architecture">02 · Before / After RBAC</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="remediation">03 · 4-Week Remediation</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="verification">04 · QA Test Gate</button>
+        </div>
+
+        <div class="case-panel active" id="panel-findings" role="tabpanel">
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Severity</th>
+                <th>Control Gap</th>
+                <th>Remediation &amp; Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>IAM-01</td>
+                <td class="sev-crit">CRITICAL</td>
+                <td>Maker/checker overlap on payment approval &amp; release</td>
+                <td>Split roles; block duplicate-actor approval via API/UI tests</td>
+              </tr>
+              <tr>
+                <td>IAM-02</td>
+                <td class="sev-high">HIGH</td>
+                <td>Broad tenant read scope on sensitive records</td>
+                <td>Scope to business unit; assert 403 on cross-tenant requests</td>
+              </tr>
+              <tr>
+                <td>IAM-03</td>
+                <td class="sev-high">HIGH</td>
+                <td>Stale contractor tokens after offboarding</td>
+                <td>Automate revocation hook; verify session invalidation</td>
+              </tr>
+              <tr>
+                <td>IAM-04</td>
+                <td class="sev-med">MEDIUM</td>
+                <td>No quarterly access certification cadence</td>
+                <td>Add owner sign-off workflow &amp; stale-role export check</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="case-panel" id="panel-architecture" role="tabpanel">
+          <div class="grid-2">
+            <div class="card">
+              <div>
+                <span class="meta">BEFORE — FLAT ROLES</span>
+                <h3>Over-Provisioned Defaults</h3>
+                <p>Shared support roles held wildcard read/write scopes across environments, and orphaned service accounts stayed enabled between releases.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div>
+                <span class="meta">AFTER — SCOPED RBAC</span>
+                <h3>Least-Privilege &amp; SoD</h3>
+                <p>Roles split into scoped readers, ticket-bound operators, and separate approvers—backed by automated 401/403 negative checks in CI.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-panel" id="panel-remediation" role="tabpanel">
+          <div class="pipeline">
+            <div class="stage">
+              <span class="stage-num">week 01</span>
+              <h3>Inventory &amp; Map</h3>
+              <p>Export roles, entitlements, and service principals; flag SoD conflicts.</p>
+            </div>
+            <div class="stage">
+              <span class="stage-num">week 02</span>
+              <h3>Split &amp; Scope</h3>
+              <p>Separate maker/checker duties and enforce tenant/BU boundaries.</p>
+            </div>
+            <div class="stage">
+              <span class="stage-num">week 03</span>
+              <h3>Automate Revocation</h3>
+              <p>Tie offboarding events to token/role cleanup and stale-grant alerts.</p>
+            </div>
+            <div class="stage">
+              <span class="stage-num">week 04</span>
+              <h3>CI Gate &amp; Sign-Off</h3>
+              <p>Add RBAC regression tests to PR checks before production release.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-panel" id="panel-verification" role="tabpanel">
+          <div class="terminal">
+            <div class="term-header">
+              <span>tests/security/test_rbac_matrix.py</span>
+              <span class="badge-pass">CI GATE</span>
+            </div>
+            <div class="term-body">
+              <div class="group">Automated Authorization Assertions</div>
+              <div class="check">viewer_token GET /api/v1/payouts -> 200 (scoped rows only)</div>
+              <div class="check">viewer_token POST /api/v1/payouts/approve -> 403 Forbidden</div>
+              <div class="check">revoked_contractor_token GET /api/v1/admin/users -> 401 Unauthorized</div>
+            </div>
+            <div class="term-footer">Pair policy reviews with repeatable API &amp; UI negative tests</div>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          Note: All scenarios, metrics, and role matrices in this lab are synthetic demonstration artifacts.
+        </p>
       </section>
 
       <!-- 02 Pipeline -->
@@ -369,7 +536,7 @@
         <div class="pipeline">
           <div class="stage">
             <span class="stage-num">stage 01 · plan</span>
-            <h3>Map Risk & Coverage</h3>
+            <h3>Map Risk &amp; Coverage</h3>
             <p>Prioritize critical business flows, compliance rules, and security risks before writing a single test.</p>
           </div>
           <div class="stage">
@@ -392,19 +559,18 @@
 
       <!-- 03 Articles -->
       <section id="articles">
-        <span class="kicker">03 — Notes & Writing</span>
+        <span class="kicker">03 — Notes &amp; Writing</span>
         <h2>Articles.</h2>
         <div class="article-list">
-          <!-- UPDATE href links as you write posts -->
-          <a href="https://github.com/agurnani1" target="_blank" class="article-item">
+          <a href="https://github.com/agurnani1" target="_blank" rel="noopener" class="article-item">
             <span><span class="num">01</span> Building BYOK AI tools with Streamlit and Gemini</span>
             <span class="date">AI · Python</span>
           </a>
-          <a href="https://github.com/agurnani1" target="_blank" class="article-item">
+          <a href="https://github.com/agurnani1" target="_blank" rel="noopener" class="article-item">
             <span><span class="num">02</span> From QA Manager to Cybersecurity: what transfers immediately</span>
             <span class="date">Quality · Security+</span>
           </a>
-          <a href="https://github.com/agurnani1" target="_blank" class="article-item">
+          <a href="https://github.com/agurnani1" target="_blank" rel="noopener" class="article-item">
             <span><span class="num">03</span> Designing maintainable Playwright suites with POM</span>
             <span class="date">Automation · CI/CD</span>
           </a>
@@ -418,8 +584,8 @@
       <p class="section-desc">Looking for a QA Leader, Senior SDET, or Cybersecurity-focused engineer? Reach out below.</p>
       <div class="btn-row">
         <a href="mailto:anjaligurnani21@gmail.com" class="btn btn-primary">Email me</a>
-        <a href="https://www.linkedin.com/in/agurn" target="_blank" class="btn">LinkedIn</a>
-        <a href="https://github.com/agurnani1" target="_blank" class="btn">GitHub</a>
+        <a href="https://www.linkedin.com/in/agurn" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        <a href="https://github.com/agurnani1" target="_blank" rel="noopener" class="btn">GitHub</a>
         <button class="btn" id="copyBtn" onclick="copyEmail()">Copy email</button>
       </div>
       <div class="footer-bottom">
@@ -438,6 +604,19 @@
         setTimeout(() => (btn.textContent = "Copy email"), 2000);
       });
     }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        document.querySelectorAll(".case-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `panel-${target}`);
+        });
+      });
+    });
   </script>
 </body>
 </html>
